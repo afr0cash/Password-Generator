@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sage's Password Generator - Day 23</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <i class="fas fa-shield-alt"></i>
+                Sage's Password Generator
+            </h1>
+            <p class="subtitle">Create secure passwords with customizable options</p>
+        </header>
+
+        <main class="main-content">
+            <div class="password-section">
+                <div class="password-display">
+                    <input type="text" id="passwordOutput" class="password-field" readonly placeholder="Your generated password will appear here">
+                    <button id="copyBtn" class="copy-btn" title="Copy to clipboard">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <div class="password-strength">
+                    <div class="strength-bar">
+                        <div id="strengthIndicator" class="strength-fill"></div>
+                    </div>
+                    <span id="strengthText" class="strength-text">Password Strength</span>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="control-group">
+                    <label for="passwordLength" class="control-label">
+                        <i class="fas fa-ruler"></i>
+                        Password Length
+                    </label>
+                    <div class="length-control">
+                        <input type="range" id="passwordLength" class="length-slider" min="4" max="50" value="12">
+                        <span id="lengthValue" class="length-value">12</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">
+                        <i class="fas fa-cog"></i>
+                        Character Options
+                    </label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="includeUppercase" checked>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Uppercase (A-Z)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="includeLowercase" checked>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Lowercase (a-z)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="includeNumbers" checked>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Numbers (0-9)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="includeSymbols" checked>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Symbols (!@#$%^&*)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">
+                        <i class="fas fa-ban"></i>
+                        Exclude Characters
+                    </label>
+                    <input type="text" id="excludeChars" class="exclude-input" placeholder="Characters to exclude (e.g., 0O1l)">
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="generateBtn" class="btn btn-primary">
+                    <i class="fas fa-sync-alt"></i>
+                    Generate Password
+                </button>
+                <button id="regenerateBtn" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i>
+                    Regenerate
+                </button>
+            </div>
+
+            <div class="info-section">
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> Password Tips</h3>
+                    <ul>
+                        <li>Use at least 12 characters for better security</li>
+                        <li>Include a mix of uppercase, lowercase, numbers, and symbols</li>
+                        <li>Avoid common patterns and dictionary words</li>
+                        <li>Don't reuse passwords across different accounts</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Day 23 of 100 Days of Code Challenge</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Password copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
